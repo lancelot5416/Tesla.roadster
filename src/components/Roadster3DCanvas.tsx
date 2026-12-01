@@ -26,16 +26,18 @@ interface Roadster3DCanvasProps {
   lang: 'ko' | 'en';
 }
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 const REFERENCE_IMAGES = [
-  { id: 'front', titleKo: '1. 전면 (Front)', titleEn: '1. Front', url: '/assets/aistudio/_____1__d61e5203.png' },
-  { id: 'sideL', titleKo: '2. 측면 우향', titleEn: '2. Side (Right Facing)', url: '/assets/aistudio/_____2__52951e57.png' },
-  { id: 'rear', titleKo: '3. 후면 (Rear)', titleEn: '3. Rear', url: '/assets/aistudio/_____3__60e84151.png' },
-  { id: 'sideR', titleKo: '4. 측면 좌향', titleEn: '4. Side (Left Facing)', url: '/assets/aistudio/_____4__b6a4c429.png' },
-  { id: 'top', titleKo: '5. 탑뷰 (Top)', titleEn: '5. Top Plan', url: '/assets/aistudio/_____5__31c0dbc0.png' },
-  { id: 'threeQuarterFL', titleKo: '6. 전측면 좌', titleEn: '6. Front-Left 3/4', url: '/assets/aistudio/_____6__b73053ee.png' },
-  { id: 'threeQuarterFR', titleKo: '7. 전측면 우', titleEn: '7. Front-Right 3/4', url: '/assets/aistudio/_____7__09a771b5.png' },
-  { id: 'threeQuarterRR', titleKo: '8. 후측면 우', titleEn: '8. Rear-Right 3/4', url: '/assets/aistudio/_____8__37c233b6.png' },
-  { id: 'threeQuarterRL', titleKo: '9. 후측면 좌', titleEn: '9. Rear-Left 3/4', url: '/assets/aistudio/_____9__f9732660.png' },
+  { id: 'front', titleKo: '1. 전면 (Front)', titleEn: '1. Front', url: `${BASE_URL}assets/aistudio/_____1__d61e5203.png` },
+  { id: 'sideL', titleKo: '2. 측면 우향', titleEn: '2. Side (Right Facing)', url: `${BASE_URL}assets/aistudio/_____2__52951e57.png` },
+  { id: 'rear', titleKo: '3. 후면 (Rear)', titleEn: '3. Rear', url: `${BASE_URL}assets/aistudio/_____3__60e84151.png` },
+  { id: 'sideR', titleKo: '4. 측면 좌향', titleEn: '4. Side (Left Facing)', url: `${BASE_URL}assets/aistudio/_____4__b6a4c429.png` },
+  { id: 'top', titleKo: '5. 탑뷰 (Top)', titleEn: '5. Top Plan', url: `${BASE_URL}assets/aistudio/_____5__31c0dbc0.png` },
+  { id: 'threeQuarterFL', titleKo: '6. 전측면 좌', titleEn: '6. Front-Left 3/4', url: `${BASE_URL}assets/aistudio/_____6__b73053ee.png` },
+  { id: 'threeQuarterFR', titleKo: '7. 전측면 우', titleEn: '7. Front-Right 3/4', url: `${BASE_URL}assets/aistudio/_____7__09a771b5.png` },
+  { id: 'threeQuarterRR', titleKo: '8. 후측면 우', titleEn: '8. Rear-Right 3/4', url: `${BASE_URL}assets/aistudio/_____8__37c233b6.png` },
+  { id: 'threeQuarterRL', titleKo: '9. 후측면 좌', titleEn: '9. Rear-Left 3/4', url: `${BASE_URL}assets/aistudio/_____9__f9732660.png` },
 ];
 
 type CameraAngle =

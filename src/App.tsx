@@ -19,7 +19,7 @@ import {
 import { translations, Language } from './translations.ts';
 import Roadster3DCanvas from './components/Roadster3DCanvas.tsx';
 
-const BG_IMAGE_URL = '/assets/aistudio/image_4b08d6a2.png';
+const BG_IMAGE_URL = `${import.meta.env.BASE_URL}assets/aistudio/image_4b08d6a2.png`;
 
 interface ColorOption {
   name: { en: string; ko: string };
