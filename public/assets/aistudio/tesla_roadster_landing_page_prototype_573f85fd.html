@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesla Roadster — Beyond Earth. Beyond Speed.</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        teslaRed: '#E50914',
+                        teslaDark: '#0B0C10',
+                        slateDark: '#1F2833',
+                        electricCyan: '#00E5FF',
+                        lightGrey: '#C5C6C7',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 2s infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%': { boxShadow: '0 0 15px rgba(229, 9, 20, 0.4)' },
+                            '100%': { boxShadow: '0 0 35px rgba(229, 9, 20, 0.9), 0 0 50px rgba(0, 229, 255, 0.4)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(0.5deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #0B0C10;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0C10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2833;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E50914;
+        }
+
+        /* Chrome Metallic Text Effect */
+        .chrome-text {
+            background: linear-gradient(180deg, #FFFFFF 0%, #A1A8B8 50%, #4A5568 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .cyan-glow-text {
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.6);
+        }
+
+        /* Glassmorphism Styles */
+        .glass-panel {
+            background: rgba(15, 20, 30, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-panel-interactive {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-panel-interactive:hover {
+            border-color: rgba(0, 229, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 229, 255, 0.15), 0 0 20px rgba(0, 229, 255, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .glass-nav {
+            background: rgba(11, 12, 16, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Neon Glow Rim Button */
+        .btn-neon {
+            position: relative;
+            background: linear-gradient(135deg, #E50914 0%, #B30710 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-neon::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, #E50914, #00E5FF, #E50914);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .btn-neon:hover::before {
+            opacity: 1;
+        }
+        .btn-neon:hover {
+            box-shadow: 0 0 25px rgba(229, 9, 20, 0.7), 0 0 15px rgba(0, 229, 255, 0.5);
+            transform: scale(1.02);
+        }
+
+        /* Custom Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #1F2833;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        input[type=range]::-webkit-slider-thumb {
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #00E5FF;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -7px;
+            box-shadow: 0 0 15px #00E5FF;
+        }
+
+        /* Modal Overlay */
+        .modal-active {
+            display: flex !important;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- FIXED GLASSMORPHISM HEADER / GNB -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Tesla Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <svg class="h-6 w-auto fill-current text-white group-hover:text-teslaRed transition-colors duration-300" viewBox="0 0 342 35" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 .1a9.7 9.7 0 0 0 7 7h11v27.8h9.2V7.1h11a9.7 9.7 0 0 0 7-7H0zm69.6 7h24.8V0H62.7v34.9h31.7v-7.1H69.6V18.7h23.2v-7.1H69.6V7.1zM140.9 0c-11.8 0-14.7 4.7-14.7 10.6 0 9 12 8.7 12 14.8 0 2.4-2.2 3.8-5.7 3.8-4.6 0-10.2-1.9-14.2-4.7l-3 6.6c4.6 3.3 11.5 5.5 17.6 5.5 12.3 0 15.3-5 15.3-11.2 0-9.6-12.1-9.2-12.1-14.7 0-2.2 2-3.4 5.1-3.4 3.9 0 8.6 1.4 12 3.3l2.9-6.6c-4-2.6-9.9-4-15.2-4zm50.3 0h-9.2v34.9h31.7v-7.1h-22.5V0zM245.8.1h-9.2l-14.4 34.8h9.6l2.9-7.4h13.2l2.9 7.4h9.6L245.8.1zm-8.2 20.6l3.7-9.7 3.7 9.7h-7.4zM294.2 0h-9.2v34.9h9.2V0zM324.7 0h-9.2v34.9h9.2V0z"/>
+                </svg>
+                <span class="text-xs font-semibold tracking-widest text-gray-400 uppercase border-l border-gray-700 pl-3 hidden sm:inline-block">Roadster</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wider text-gray-300">
+                <a href="#hero" class="hover:text-white hover:cyan-glow-text transition-all">OVERVIEW</a>
+                <a href="#spacex" class="hover:text-white hover:cyan-glow-text transition-all">SPACEX PKG</a>
+                <a href="#features" class="hover:text-white hover:cyan-glow-text transition-all">BENEFITS</a>
+                <a href="#specs" class="hover:text-white hover:cyan-glow-text transition-all">SPECS</a>
+                <a href="#customizer" class="hover:text-white hover:cyan-glow-text transition-all">STUDIO</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-4">
+                <button onclick="openModal()" class="btn-neon px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest text-white shadow-lg">
+                    Reserve Now
+                </button>
+                <button class="md:hidden text-gray-300 focus:outline-none" id="mobile-menu-btn">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (Interactive Deep Space Canvas & Car) -->
+    <section id="hero" class="relative w-full h-screen overflow-hidden flex flex-col justify-between pt-24 pb-10 px-6">
+        <!-- Interactive Background Canvas for Starfield -->
+        <canvas id="spaceCanvas" class="absolute inset-0 w-full h-full z-0 pointer-events-auto"></canvas>
+
+        <!-- High-Resolution Floating Roadster Space Hero Image -->
+        <div class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none overflow-hidden">
+            <img id="heroRoadsterImg" 
+                 src="image_e8fcde.jpg" 
+                 alt="Tesla Roadster floating in space with SpaceX thruster smoke" 
+                 class="w-full h-full object-cover object-center max-w-none transform scale-105 transition-transform duration-75 ease-out animate-float shadow-2xl opacity-90 drop-shadow-[0_0_50px_rgba(229,9,20,0.5)]">
+        </div>
+
+        <!-- Dark Gradient Overlays for Readability -->
+        <div class="absolute inset-0 bg-gradient-to-b from-teslaDark/60 via-transparent to-teslaDark pointer-events-none z-10"></div>
+
+        <!-- Main Headline Overlay -->
+        <div class="relative z-20 max-w-7xl mx-auto w-full text-center mt-12 md:mt-16 pointer-events-none">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-electricCyan text-xs font-semibold uppercase tracking-widest mb-6 animate-pulse">
+                <span class="w-2 h-2 rounded-full bg-electricCyan shadow-[0_0_8px_#00E5FF]"></span>
+                Next-Gen Hypercar Architecture
+            </div>
+            <h1 class="text-4xl sm:text-6xl lg:text-8xl font-black uppercase tracking-tight chrome-text mb-4 leading-none">
+                Beyond Earth.<br><span class="text-white">Beyond Speed.</span>
+            </h1>
+            <p class="text-gray-300 text-sm sm:text-lg md:text-xl font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">
+                The quickest car in the world, with record-setting acceleration, range, and performance. Powered by SpaceX cold-gas thrusters.
+            </p>
+        </div>
+
+        <!-- Floating Supercar Dashboard Dock -->
+        <div class="relative z-20 max-w-5xl mx-auto w-full">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-white/15">
+                <!-- Metrics Grid -->
+                <div class="grid grid-cols-3 gap-6 sm:gap-12 text-center w-full md:w-auto">
+                    <!-- Metric 1 -->
+                    <div>
+                        <div class="flex items-baseline justify-center font-black text-3xl sm:text-5xl tracking-tight text-white">
+                            <span id="counter-accel">0.0</span><span class="text-teslaRed text-2xl sm:text-3xl">s</span>
+                        </div>
+                        <div class="text-[10px] sm:text-xs text-gray-400 font-medium uppercase tracking-widest mt-1">0-60 mph</div>
+                    </div>
+                    <!-- Metric 2 -->
+                    <div class="border-x border-white/10 px-4 sm:px-8">
+                        <div class="font-black text-3xl sm:text-5xl tracking-tight text-white">
+                            +<span id="counter-speed">250</span><span class="text-electricCyan text-xl sm:text-2xl">mph</span>
+                        </div>
+                        <div class="text-[10px] sm:text-xs text-gray-400 font-medium uppercase tracking-widest mt-1">Top Speed</div>
+                    </div>
+                    <!-- Metric 3 -->
+                    <div>
+                        <div class="font-black text-3xl sm:text-5xl tracking-tight text-white">
+                            <span id="counter-range">620</span><span class="text-gray-400 text-xl sm:text-2xl">mi</span>
+                        </div>
+                        <div class="text-[10px] sm:text-xs text-gray-400 font-medium uppercase tracking-widest mt-1">Range</div>
+                    </div>
+                </div>
+
+                <!-- CTA Action Group -->
+                <div class="flex items-center gap-4 w-full md:w-auto justify-center">
+                    <button onclick="openModal()" class="btn-neon flex-1 md:flex-none px-8 py-4 rounded-2xl text-xs font-bold uppercase tracking-widest text-white shadow-xl text-center">
+                        Reserve Now
+                    </button>
+                    <a href="#spacex" class="px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-widest text-gray-200 transition-all text-center">
+                        Explore Specs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPACEX ROCKET THRUSTER INTERACTIVE SECTION -->
+    <section id="spacex" class="relative w-full py-28 px-6 bg-gradient-to-b from-teslaDark via-slateDark/30 to-teslaDark border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-16">
+                <!-- Left Details Content -->
+                <div class="lg:w-1/2 space-y-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-teslaRed/10 border border-teslaRed/30 text-teslaRed text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-rocket"></i> SpaceX Thruster Package
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-white leading-tight">
+                        Rocket-Propelled <br><span class="text-electricCyan">Acceleration Mode</span>
+                    </h2>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        The optional SpaceX package equips the Roadster with 10 cold-gas air thrusters arranged seamlessly around the vehicle. These rocket thrusters dramatically improve cornering, traction, top speed, and braking.
+                    </p>
+
+                    <!-- Interactive Control Panel -->
+                    <div class="glass-panel p-6 rounded-2xl border border-white/10 space-y-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="text-sm font-bold text-white uppercase tracking-wider">Cold-Gas Thruster Boost</h4>
+                                <p class="text-xs text-gray-400">Engage SpaceX High-Pressure Air Composite Vessels</p>
+                            </div>
+                            <!-- Mode Toggle Button -->
+                            <button id="thrusterToggle" onclick="toggleThrusters()" class="relative inline-flex h-8 w-16 items-center rounded-full bg-gray-800 transition-colors focus:outline-none">
+                                <span id="toggleCircle" class="inline-block h-6 w-6 transform rounded-full bg-white transition-transform translate-x-1"></span>
+                            </button>
+                        </div>
+
+                        <!-- Thruster Thrust Slider Control -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-gray-400 uppercase">Thrust Output Vector</span>
+                                <span id="thrustValueText" class="text-electricCyan font-mono">0% (Standard EV)</span>
+                            </div>
+                            <input type="range" id="thrustSlider" min="0" max="100" value="0" oninput="updateThrust(this.value)" class="w-full">
+                        </div>
+
+                        <!-- Dynamic Telemetry Gauge -->
+                        <div class="grid grid-cols-2 gap-4 pt-2 border-t border-white/10 text-center">
+                            <div class="bg-black/30 p-3 rounded-xl border border-white/5">
+                                <div class="text-[10px] text-gray-400 uppercase">Simulated 0-60 Time</div>
+                                <div id="simAccel" class="text-xl font-bold text-white font-mono">1.90s</div>
+                            </div>
+                            <div class="bg-black/30 p-3 rounded-xl border border-white/5">
+                                <div class="text-[10px] text-gray-400 uppercase">Downforce Boost</div>
+                                <div id="simDownforce" class="text-xl font-bold text-electricCyan font-mono">+0 lbs</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Display Graphic -->
+                <div class="lg:w-1/2 w-full">
+                    <div class="relative glass-panel rounded-3xl p-6 border border-white/15 overflow-hidden flex flex-col items-center justify-center min-h-[440px] group">
+                        <!-- Space Roadster Background Image Overlay for System Standby Card -->
+                        <div class="absolute inset-0 z-0">
+                            <img id="hudCardRoadsterImg" src="image_e8fcde.jpg" alt="Tesla Roadster Space View" class="w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700 filter brightness-75">
+                            <div class="absolute inset-0 bg-gradient-to-t from-teslaDark via-teslaDark/60 to-transparent"></div>
+                        </div>
+                        
+                        <!-- Blueprint Graphic HUD Overlay Grid -->
+                        <div class="absolute inset-0 bg-[radial-gradient(#00E5FF_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none z-0"></div>
+                        
+                        <!-- Visual Vehicle Model Graphic & HUD Elements -->
+                        <div class="relative z-10 w-full flex flex-col items-center">
+                            <!-- SVG Thruster HUD Overlay Diagram over Car Image -->
+                            <div class="relative w-full max-w-md h-64 flex items-center justify-center">
+                                <svg class="w-full h-full text-gray-400 transition-all duration-500 drop-shadow-[0_0_15px_rgba(0,229,255,0.4)]" viewBox="0 0 500 250" fill="none">
+                                    <!-- Car Silhouette Edge Tracer -->
+                                    <path d="M50 160 C 100 160, 130 110, 200 100 C 270 90, 360 105, 410 130 C 450 145, 470 160, 480 170 L 450 185 L 60 185 Z" stroke="#00E5FF" stroke-width="2.5" fill="none" class="transition-colors duration-300" id="hudCarBody"/>
+                                    <circle cx="120" cy="185" r="28" stroke="#00E5FF" stroke-width="3" fill="#0B0C10" fill-opacity="0.8" id="hudWheel1"/>
+                                    <circle cx="390" cy="185" r="28" stroke="#00E5FF" stroke-width="3" fill="#0B0C10" fill-opacity="0.8" id="hudWheel2"/>
+                                    
+                                    <!-- Rear Thruster Nozzle & Vector Streams -->
+                                    <g id="thrusterVapors" class="opacity-0 transition-opacity duration-300">
+                                        <path d="M40 165 L10 140 M40 170 L0 170 M40 175 L10 200" stroke="#00E5FF" stroke-width="4" stroke-linecap="round" class="animate-pulse"/>
+                                        <path d="M450 145 L480 120" stroke="#00E5FF" stroke-width="3" stroke-linecap="round" class="animate-pulse"/>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <!-- Live Status Indicator -->
+                            <div class="mt-4 flex items-center gap-3 bg-black/70 backdrop-blur-md px-5 py-2.5 rounded-full border border-white/20 shadow-lg">
+                                <span id="statusLed" class="w-3 h-3 rounded-full bg-gray-500"></span>
+                                <span id="statusText" class="text-xs font-mono tracking-widest text-gray-300 uppercase">SYSTEM STANDBY</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENTO GRID FEATURE SHOWCASE SECTION -->
+    <section id="features" class="py-28 px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <div class="text-electricCyan text-xs font-bold uppercase tracking-widest mb-3">Engineering Marvels</div>
+            <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">Designed to Shatter Records</h2>
+        </div>
+
+        <!-- BENTO GRID CONTAINERS -->
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+            <!-- Card 1: SpaceX Rocket Thrusters (Large - Spans 2 Cols, 2 Rows) -->
+            <div class="lg:col-span-2 md:row-span-2 glass-panel glass-panel-interactive rounded-3xl p-8 relative overflow-hidden flex flex-col justify-between group">
+                <div class="absolute -right-10 -bottom-10 opacity-10 group-hover:opacity-20 transition-opacity duration-500">
+                    <i class="fa-solid fa-rocket text-[220px] text-white"></i>
+                </div>
+                <div class="space-y-4 relative z-10">
+                    <span class="px-3 py-1 rounded-full bg-teslaRed/20 text-teslaRed border border-teslaRed/30 text-[10px] font-bold tracking-widest uppercase">
+                        SpaceX Package
+                    </span>
+                    <h3 class="text-3xl font-extrabold text-white tracking-tight">0-60 mph in 1.9 Seconds</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed max-w-md">
+                        With the optional cold-gas thruster suite, acceleration pushes the boundaries of human physics, delivering over 1.5G of sustained force.
+                    </p>
+                </div>
+                <div class="pt-12 relative z-10">
+                    <div class="flex items-center gap-4 text-xs font-mono text-electricCyan">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt"></i> 10 Cold-Gas Thrusters</span>
+                        <span>•</span>
+                        <span>Over 1,000 HP Equivalent</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Removable Glass Roof (Medium - 2 Cols) -->
+            <div class="lg:col-span-2 glass-panel glass-panel-interactive rounded-3xl p-8 relative overflow-hidden flex flex-col justify-between group">
+                <div class="space-y-3 relative z-10">
+                    <div class="text-electricCyan text-xs font-bold tracking-widest uppercase">Aero Convertible</div>
+                    <h3 class="text-2xl font-bold text-white">Glass Roof Storage</h3>
+                    <p class="text-gray-400 text-sm max-w-md">
+                        A lightweight, removable glass roof stores neatly in the trunk for an open-air, convertible hypercar experience.
+                    </p>
+                </div>
+                <div class="mt-8 flex items-center justify-between text-xs text-gray-400 border-t border-white/10 pt-4">
+                    <span>Seamless Trunk Integration</span>
+                    <i class="fa-solid fa-sun text-lg text-amber-400"></i>
+                </div>
+            </div>
+
+            <!-- Card 3: All-Wheel Drive & 10,000 Nm Torque -->
+            <div class="lg:col-span-2 glass-panel glass-panel-interactive rounded-3xl p-8 relative overflow-hidden flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="text-teslaRed text-xs font-bold tracking-widest uppercase">Powertrain</div>
+                    <h3 class="text-2xl font-bold text-white">All-Wheel Drive & 10,000 Nm Torque</h3>
+                    <p class="text-gray-400 text-sm">
+                        Tri-motor architecture provides instant torque vectoring to all four wheels for unparalleled grip and precision control.
+                    </p>
+                </div>
+                <div class="mt-6 grid grid-cols-2 gap-4 text-center">
+                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                        <div class="text-lg font-bold text-white">3 Motors</div>
+                        <div class="text-[10px] text-gray-400 uppercase">1 Front, 2 Rear</div>
+                    </div>
+                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                        <div class="text-lg font-bold text-electricCyan">10,000 Nm</div>
+                        <div class="text-[10px] text-gray-400 uppercase">Wheel Torque</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: 620 Miles Battery Range (Small) -->
+            <div class="lg:col-span-2 glass-panel glass-panel-interactive rounded-3xl p-8 relative overflow-hidden flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="text-emerald-400 text-xs font-bold tracking-widest uppercase">Endurance</div>
+                    <h3 class="text-2xl font-bold text-white">620 Miles Range</h3>
+                    <p class="text-gray-400 text-sm">
+                        Supercharged 200 kWh battery pack allows highway travel from Los Angeles to San Francisco and back without recharging.
+                    </p>
+                </div>
+                <div class="mt-6 flex items-center gap-3 bg-emerald-500/10 border border-emerald-500/20 p-3 rounded-xl text-emerald-400 text-xs font-semibold">
+                    <i class="fa-solid fa-charging-station text-base"></i>
+                    <span>200 kWh Structural Battery Architecture</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- STUDIO EXTERIOR COLOR CUSTOMIZER SECTION -->
+    <section id="customizer" class="py-24 px-6 bg-slateDark/20 border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                <!-- Color Controls & Details -->
+                <div class="lg:w-1/3 space-y-6">
+                    <div class="text-electricCyan text-xs font-bold uppercase tracking-widest">Interactive Studio</div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight">Design Your Roadster</h2>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Select an exclusive multi-coat paint finish to preview the aerodynamic silhouette in real-time.
+                    </p>
+
+                    <!-- Color Swatches -->
+                    <div class="space-y-3">
+                        <div class="text-xs font-semibold text-gray-300 uppercase tracking-wider">Paint Selection</div>
+                        <div class="flex items-center gap-4">
+                            <!-- Ultra Red -->
+                            <button onclick="setCarColor('#E50914', 'Ultra Red')" class="w-10 h-10 rounded-full bg-[#E50914] border-2 border-white/50 focus:outline-none transition-transform hover:scale-110 shadow-lg shadow-red-900/50" title="Ultra Red"></button>
+                            <!-- Electric Cyan -->
+                            <button onclick="setCarColor('#00E5FF', 'Electric Cyan')" class="w-10 h-10 rounded-full bg-[#00E5FF] border-2 border-white/20 focus:outline-none transition-transform hover:scale-110 shadow-lg shadow-cyan-900/50" title="Electric Cyan"></button>
+                            <!-- Midnight Black -->
+                            <button onclick="setCarColor('#151515', 'Solid Black')" class="w-10 h-10 rounded-full bg-[#151515] border-2 border-white/20 focus:outline-none transition-transform hover:scale-110 shadow-lg shadow-gray-900/50" title="Solid Black"></button>
+                            <!-- Pearl White -->
+                            <button onclick="setCarColor('#F0F0F0', 'Pearl White')" class="w-10 h-10 rounded-full bg-[#F0F0F0] border-2 border-white/20 focus:outline-none transition-transform hover:scale-110 shadow-lg shadow-white/20" title="Pearl White"></button>
+                            <!-- Deep Blue -->
+                            <button onclick="setCarColor('#0052CC', 'Deep Blue')" class="w-10 h-10 rounded-full bg-[#0052CC] border-2 border-white/20 focus:outline-none transition-transform hover:scale-110 shadow-lg shadow-blue-900/50" title="Deep Blue"></button>
+                        </div>
+                    </div>
+
+                    <!-- Selected Option Label -->
+                    <div class="glass-panel p-4 rounded-xl border border-white/10 flex justify-between items-center text-xs">
+                        <span class="text-gray-400 uppercase">Selected Exterior:</span>
+                        <span id="colorNameLabel" class="font-bold text-white uppercase font-mono">Ultra Red</span>
+                    </div>
+                </div>
+
+                <!-- Customizer Studio Display Frame -->
+                <div class="lg:w-2/3 w-full">
+                    <div class="glass-panel rounded-3xl p-8 border border-white/15 min-h-[380px] flex flex-col items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        
+                        <!-- Dynamic Color Simulation Wheel / Car Body Graphic -->
+                        <div class="relative z-10 w-full flex flex-col items-center">
+                            <svg id="customizerCarSvg" class="w-full max-w-lg h-64 transition-all duration-500" viewBox="0 0 500 220" fill="none">
+                                <!-- Car Body Paths with Dynamic Stroke/Fill -->
+                                <path d="M50 140 C 100 140, 130 90, 200 80 C 270 70, 360 85, 410 110 C 450 125, 470 140, 480 150 L 450 165 L 60 165 Z" fill="#E50914" id="customCarBody" class="transition-all duration-500"/>
+                                <path d="M160 90 L240 85 L320 95 L280 120 L180 120 Z" fill="#0B0C10" opacity="0.8"/>
+                                <!-- Wheels -->
+                                <circle cx="120" cy="165" r="26" fill="#0B0C10" stroke="#333" stroke-width="4"/>
+                                <circle cx="120" cy="165" r="14" fill="#1F2833"/>
+                                <circle cx="390" cy="165" r="26" fill="#0B0C10" stroke="#333" stroke-width="4"/>
+                                <circle cx="390" cy="165" r="14" fill="#1F2833"/>
+                            </svg>
+                            <div class="text-xs text-gray-500 font-mono tracking-widest mt-4">360° STUDIO VIEW PREVIEW</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CTA SECTION -->
+    <footer class="py-20 px-6 border-t border-white/10 text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto space-y-8 relative z-10">
+            <h2 class="text-4xl sm:text-6xl font-black uppercase tracking-tight text-white">Claim Your Reserve</h2>
+            <p class="text-gray-400 text-sm sm:text-base max-w-xl mx-auto">
+                Reserve your Tesla Roadster today. Limited Founders Series production slots available worldwide.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openModal()" class="btn-neon w-full sm:w-auto px-10 py-4 rounded-2xl text-xs font-bold uppercase tracking-widest text-white shadow-2xl">
+                    Reserve Now
+                </button>
+            </div>
+            <div class="text-xs text-gray-600 pt-8 border-t border-white/5">
+                © 2026 Tesla, Inc. All rights reserved. Designed for hyper-performance.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE RESERVATION MODAL -->
+    <div id="reserveModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel w-full max-w-2xl rounded-3xl p-8 border border-white/20 relative shadow-2xl space-y-6">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <!-- Modal Header -->
+            <div>
+                <div class="text-electricCyan text-xs font-bold uppercase tracking-widest">Reservation Portal</div>
+                <h3 class="text-2xl font-black uppercase text-white mt-1">Reserve Roadster</h3>
+            </div>
+
+            <!-- Edition Select -->
+            <div class="grid grid-cols-2 gap-4">
+                <div id="optBase" onclick="selectVariant('base')" class="p-4 rounded-2xl border-2 border-teslaRed bg-teslaRed/10 cursor-pointer transition-all">
+                    <div class="text-xs font-bold text-white uppercase">Roadster</div>
+                    <div class="text-sm font-extrabold text-teslaRed mt-1">$50,000 Deposit</div>
+                    <div class="text-[10px] text-gray-400 mt-2">Base reservation slot</div>
+                </div>
+                <div id="optFounders" onclick="selectVariant('founders')" class="p-4 rounded-2xl border border-white/10 bg-white/5 hover:border-electricCyan/50 cursor-pointer transition-all">
+                    <div class="text-xs font-bold text-white uppercase">Founders Series</div>
+                    <div class="text-sm font-extrabold text-electricCyan mt-1">$250,000 Deposit</div>
+                    <div class="text-[10px] text-gray-400 mt-2">Limited to 1,000 units</div>
+                </div>
+            </div>
+
+            <!-- Reservation Form Fields -->
+            <form onsubmit="handleReservation(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">First Name</label>
+                        <input type="text" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-electricCyan">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Last Name</label>
+                        <input type="text" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-electricCyan">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Email Address</label>
+                    <input type="email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-electricCyan">
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-neon w-full py-4 rounded-xl text-xs font-bold uppercase tracking-widest text-white shadow-xl mt-4">
+                    Complete Reservation Payment
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC (CANVAS ANIMATIONS & INTERACTIVES) -->
+    <script>
+        /* -------------------------------------------------------------
+           1. DEEP SPACE CANVASES & HYPERCAR PARALLAX PARTICLES
+        ------------------------------------------------------------- */
+        const canvas = document.getElementById('spaceCanvas');
+        const ctx = canvas.getContext('2d');
+        const heroImg = document.getElementById('heroRoadsterImg');
+
+        let width, height;
+        let particles = [];
+        let mouseX = 0, mouseY = 0;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Mouse tracking for smooth image and star parallax
+        window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX - width / 2) * 0.03;
+            mouseY = (e.clientY - height / 2) * 0.03;
+
+            if (heroImg) {
+                heroImg.style.transform = `translate(${mouseX * 0.6}px, ${mouseY * 0.6}px) scale(1.05)`;
+            }
+        });
+
+        // Initialize Star Particles
+        for (let i = 0; i < 180; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 1.8 + 0.2,
+                alpha: Math.random(),
+                speed: Math.random() * 0.5 + 0.1
+            });
+        }
+
+        // Render Loop for Ambient Stars & Radial Lighting
+        function animateSpace() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw Stars
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x + mouseX * p.speed, p.y + mouseY * p.speed, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+                ctx.fill();
+
+                p.y -= p.speed * 0.5;
+                if (p.y < 0) p.y = height;
+            });
+
+            // Ambient Glowing Atmosphere Overlay
+            const glowGradient = ctx.createRadialGradient(width / 2 + mouseX, height / 2 + mouseY, 100, width / 2, height / 2, width * 0.6);
+            glowGradient.addColorStop(0, 'rgba(229, 9, 20, 0.12)');
+            glowGradient.addColorStop(0.5, 'rgba(0, 229, 255, 0.05)');
+            glowGradient.addColorStop(1, 'transparent');
+
+            ctx.fillStyle = glowGradient;
+            ctx.fillRect(0, 0, width, height);
+
+            requestAnimationFrame(animateSpace);
+        }
+        animateSpace();
+
+        /* -------------------------------------------------------------
+           2. INTERACTIVE METRIC ROLLING COUNTER
+        ------------------------------------------------------------- */
+        function animateCounter(id, start, end, duration, decimals = 1) {
+            const obj = document.getElementById(id);
+            let startTime = null;
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const value = (progress * (end - start) + start).toFixed(decimals);
+                obj.innerText = value;
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        // Trigger Counter Animation on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            animateCounter('counter-accel', 0.0, 1.9, 2000, 1);
+        });
+
+        /* -------------------------------------------------------------
+           3. SPACEX ROCKET THRUSTER LOGIC & CONTROLS
+        ------------------------------------------------------------- */
+        let thrusterActive = false;
+
+        function toggleThrusters() {
+            thrusterActive = !thrusterActive;
+            const toggleCircle = document.getElementById('toggleCircle');
+            const thrusterToggle = document.getElementById('thrusterToggle');
+            const slider = document.getElementById('thrustSlider');
+
+            if (thrusterActive) {
+                toggleCircle.classList.add('translate-x-9');
+                thrusterToggle.classList.add('bg-teslaRed');
+                slider.value = 100;
+                updateThrust(100);
+            } else {
+                toggleCircle.classList.remove('translate-x-9');
+                thrusterToggle.classList.remove('bg-teslaRed');
+                slider.value = 0;
+                updateThrust(0);
+            }
+        }
+
+        function updateThrust(val) {
+            const text = document.getElementById('thrustValueText');
+            const simAccel = document.getElementById('simAccel');
+            const simDownforce = document.getElementById('simDownforce');
+            const vapors = document.getElementById('thrusterVapors');
+            const statusLed = document.getElementById('statusLed');
+            const statusText = document.getElementById('statusText');
+
+            text.innerText = `${val}% (Cold-Gas Vectors Active)`;
+            
+            // Calculate telemetry metrics
+            const accelVal = (1.90 - (val / 100) * 0.7).toFixed(2);
+            const downforceVal = Math.round((val / 100) * 1200);
+
+            simAccel.innerText = `${accelVal}s`;
+            simDownforce.innerText = `+${downforceVal} lbs`;
+
+            if (val > 0) {
+                vapors.classList.remove('opacity-0');
+                statusLed.className = 'w-3 h-3 rounded-full bg-electricCyan shadow-[0_0_10px_#00E5FF] animate-ping';
+                statusText.innerText = 'SPACEX THRUSTERS OVERDRIVE';
+                statusText.className = 'text-xs font-mono tracking-widest text-electricCyan uppercase';
+            } else {
+                vapors.classList.add('opacity-0');
+                statusLed.className = 'w-3 h-3 rounded-full bg-gray-500';
+                statusText.innerText = 'SYSTEM STANDBY';
+                statusText.className = 'text-xs font-mono tracking-widest text-gray-300 uppercase';
+            }
+        }
+
+        /* -------------------------------------------------------------
+           4. COLOR CUSTOMIZER LOGIC
+        ------------------------------------------------------------- */
+        function setCarColor(hexColor, colorName) {
+            document.getElementById('customCarBody').setAttribute('fill', hexColor);
+            document.getElementById('colorNameLabel').innerText = colorName;
+        }
+
+        /* -------------------------------------------------------------
+           5. RESERVATION MODAL LOGIC
+        ------------------------------------------------------------- */
+        function openModal() {
+            document.getElementById('reserveModal').classList.add('modal-active');
+        }
+
+        function closeModal() {
+            document.getElementById('reserveModal').classList.remove('modal-active');
+        }
+
+        function selectVariant(type) {
+            const optBase = document.getElementById('optBase');
+            const optFounders = document.getElementById('optFounders');
+
+            if (type === 'base') {
+                optBase.className = 'p-4 rounded-2xl border-2 border-teslaRed bg-teslaRed/10 cursor-pointer transition-all';
+                optFounders.className = 'p-4 rounded-2xl border border-white/10 bg-white/5 hover:border-electricCyan/50 cursor-pointer transition-all';
+            } else {
+                optFounders.className = 'p-4 rounded-2xl border-2 border-electricCyan bg-electricCyan/10 cursor-pointer transition-all';
+                optBase.className = 'p-4 rounded-2xl border border-white/10 bg-white/5 hover:border-teslaRed/50 cursor-pointer transition-all';
+            }
+        }
+
+        function handleReservation(e) {
+            e.preventDefault();
+            alert('Reservation submitted! Thank you for reserving your Tesla Roadster.');
+            closeModal();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Tesla Roadster — Beyond Earth",
+  "description": "Interactive landing page prototype for the Tesla Roadster featuring SpaceX rocket thrusters, interactive studio customizer, and live telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
