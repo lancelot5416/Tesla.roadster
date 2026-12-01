@@ -1142,8 +1142,6 @@ export default function App() {
               <Roadster3DCanvas 
                 colorHex={selectedColor.hex}
                 glowHex={selectedColor.glowHex}
-                roofOpen={roofOpen}
-                wheelType={wheelType}
                 lang={lang}
               />
 
